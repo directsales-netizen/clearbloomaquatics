@@ -1,0 +1,21 @@
+// ClearBloom Aquatics Worker config for a future clearbloom.premiumtechnoir.org route.
+// DRAFT. Do not deploy, create routes, or change DNS from this branch.
+// No secret values belong in this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clearbloom-aquatics",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+  "workers_dev": true,
+  // Intended production host. Leave unused until the owner approves deploy, route, and DNS.
+  "routes": [
+    { "pattern": "clearbloom.premiumtechnoir.org", "custom_domain": true }
+  ],
+  "vars": {
+    "STRIPE_LIVE_CHECKOUT_ENABLED": "0"
+  }
+}
