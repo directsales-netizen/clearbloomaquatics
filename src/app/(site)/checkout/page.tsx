@@ -6,6 +6,7 @@ import { isPendingCheckoutStorageDurable } from '@/lib/checkout/pendingCheckouts
 import { stripeCheckoutGate, isLiveStripeCheckoutEnabled } from '@/lib/stripe/mode';
 import { isPaysafeConfigured } from '@/lib/paysafe/client';
 import { getLocalDeliveryZips } from '@/lib/clearbloom/deliveryZips';
+import { getLocalDeliveryFee } from '@/lib/clearbloom/deliveryFee';
 import ClearBloomCheckoutClient from './CheckoutClient';
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default async function ClearBloomCheckoutPage() {
           ordersPaused={settings.ordersPaused}
           inquiryOnlyMode={inquiryOnlyMode}
           allowedZips={getLocalDeliveryZips()}
+          localDeliveryFee={getLocalDeliveryFee()}
         />
       </div>
     </section>

@@ -29,6 +29,7 @@ export interface CreatePurchaseInquiryInput {
   items: PurchaseInquiryItem[];
   shippingAddress: PurchaseInquiryShippingAddress;
   subtotal: number;
+  deliveryFee?: number;
 }
 
 export async function createPurchaseInquiry(input: CreatePurchaseInquiryInput): Promise<PurchaseInquiry> {
@@ -42,6 +43,7 @@ export async function createPurchaseInquiry(input: CreatePurchaseInquiryInput): 
       items: input.items,
       shippingAddress: input.shippingAddress,
       subtotal: input.subtotal,
+      deliveryFee: input.deliveryFee,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -62,6 +64,7 @@ export async function createPurchaseInquiry(input: CreatePurchaseInquiryInput): 
     items: input.items,
     shippingAddress: input.shippingAddress,
     subtotal: input.subtotal,
+    deliveryFee: input.deliveryFee,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useCart } from '@/lib/cart/CartContext';
 import { LIVE_FISH_SHIPPING_NOTE, type FulfillmentType, type ShippingOptionId } from '@/lib/clearbloom/fulfillment';
 import { isLocalDeliveryZip } from '@/lib/clearbloom/deliveryZips';
+import { formatUsd } from '@/lib/clearbloom/deliveryFee';
 import { readFulfillmentChoice, writeFulfillmentChoice } from '@/lib/clearbloom/fulfillmentStorage';
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
   ordersPaused: boolean;
   inquiryOnlyMode: boolean;
   allowedZips: string[];
+  localDeliveryFee: number;
 }
 
 export default function ClearBloomCheckoutClient({
@@ -25,6 +27,7 @@ export default function ClearBloomCheckoutClient({
   ordersPaused,
   inquiryOnlyMode,
   allowedZips,
+  localDeliveryFee,
 }: Props) {
   const { items, clear } = useCart();
   const containsLiveFish = items.some((item) => item.liveAnimal);
@@ -165,7 +168,7 @@ export default function ClearBloomCheckoutClient({
         <div className="cb-choice" style={{ margin: '0.9rem 0' }}>
           <label>
             <input type="radio" name="fulfillment" checked={fulfillmentType === 'local_delivery'} onChange={() => setFulfillmentType('local_delivery')} />
-            <span>Local delivery</span>
+            <span>Local delivery · base fee {formatUsd(localDeliveryFee)}</span>
           </label>
           <label>
             <input type="radio" name="fulfillment" checked={fulfillmentType === 'shipping'} onChange={() => setFulfillmentType('shipping')} />
@@ -224,6 +227,16 @@ export default function ClearBloomCheckoutClient({
             </li>
           ))}
         </ul>
+        {fulfillmentType === 'local_delivery' && (
+          <p style={{ marginTop: '0.8rem' }}>
+            Local delivery base fee: <strong>{formatUsd(localDeliveryFee)}</strong>
+          </p>
+        )}
+        <p className="cb-muted" style={{ marginTop: '0.6rem' }}>
+          {fulfillmentType === 'local_delivery'
+            ? 'Starting courier rate for short local trips. Longer trips may cost more and are confirmed before fulfillment.'
+            : 'Shipping cost is confirmed separately before fulfillment.'}
+        </p>
         {containsSample && (
           <p className="cb-error" style={{ marginTop: '0.8rem' }}>
             SAMPLE listings cannot be purchased until real prices are added.

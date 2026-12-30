@@ -9,6 +9,12 @@ import {
   validateLocalDeliveryZip,
 } from '../src/lib/clearbloom/deliveryZips.ts';
 import { validateFulfillment } from '../src/lib/clearbloom/fulfillment.ts';
+import {
+  DEFAULT_LOCAL_DELIVERY_FEE,
+  deliveryFeeForFulfillment,
+  getLocalDeliveryFee,
+  payableTotal,
+} from '../src/lib/clearbloom/deliveryFee.ts';
 
 test('delivery ZIP: normalizes 5-digit and ZIP+4 values', () => {
   assert.equal(normalizeZip('33010'), '33010');
@@ -57,4 +63,14 @@ test('delivery ZIP: local delivery validation rejects out-of-area ZIPs', () => {
     containsLiveFish: true,
   });
   assert.equal(localOk.ok, true);
+});
+
+test('delivery fee: local delivery uses the $10 starting courier rate', () => {
+  assert.equal(DEFAULT_LOCAL_DELIVERY_FEE, 10);
+  assert.equal(getLocalDeliveryFee(undefined), 10);
+  assert.equal(getLocalDeliveryFee('12.5'), 12.5);
+  assert.equal(getLocalDeliveryFee('nope'), 10);
+  assert.equal(deliveryFeeForFulfillment('local_delivery', 10), 10);
+  assert.equal(deliveryFeeForFulfillment('shipping', 10), 0);
+  assert.equal(payableTotal(24.5, 10), 34.5);
 });

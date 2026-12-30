@@ -13,6 +13,7 @@ import type { CustomerAccount } from '@/types/customer';
 import { getRequestIp } from '@/lib/admin/visitorIntel';
 import { resolveStore, type StoreId } from '@/types/store';
 import { validateFulfillment, type FulfillmentType, type ShippingOptionId } from '@/lib/clearbloom/fulfillment';
+import { deliveryFeeForFulfillment, payableTotal } from '@/lib/clearbloom/deliveryFee';
 
 const checkoutLimiter = createRateLimiter(10, 10 * 60 * 1000);
 
@@ -42,6 +43,7 @@ export type PrepareCheckoutResult =
       account: CustomerAccount | null;
       items: ValidatedCartItem[];
       subtotal: number;
+      deliveryFee: number;
       notes?: string;
       phone?: string;
       shippingAddress: NonNullable<CheckoutRequestBody['shippingAddress']>;
@@ -140,7 +142,9 @@ export async function prepareDirectCheckout(request: NextRequest, body: Checkout
   // by riskEngine.assessRisk().
   recordAttempt(`email:${email}`);
   recordAttempt(`ip:${ip}`);
-  const fingerprint = fingerprintCheckout(email, validation.subtotal, validation.items.map((item) => item.productId));
+  const deliveryFee = deliveryFeeForFulfillment(fulfillment.fulfillmentType);
+  const subtotal = payableTotal(validation.subtotal, deliveryFee);
+  const fingerprint = fingerprintCheckout(email, subtotal, validation.items.map((item) => item.productId));
   recordCheckoutFingerprint(fingerprint);
 
   return {
@@ -149,7 +153,8 @@ export async function prepareDirectCheckout(request: NextRequest, body: Checkout
     name,
     account,
     items: validation.items,
-    subtotal: validation.subtotal,
+    subtotal,
+    deliveryFee,
     notes: body.notes?.trim().slice(0, 500) || undefined,
     phone: body.phone?.trim().slice(0, 30) || undefined,
     shippingAddress: body.shippingAddress,
