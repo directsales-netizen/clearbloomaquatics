@@ -1,51 +1,3 @@
-:root {
-  --cb-scroll: 0;
-  --cb-scroll-y: 0px;
-}
-
-.cb-scroll-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.cb-scroll-bg video,
-.cb-scroll-bg img {
-  position: absolute;
-  inset: -8% 0 0;
-  width: 100%;
-  height: 116%;
-  object-fit: cover;
-  transform: translate3d(0, calc(var(--cb-scroll-y) * -0.12), 0)
-    scale(calc(1.05 + var(--cb-scroll) * 0.08));
-  filter: saturate(1.08) hue-rotate(calc(var(--cb-scroll) * -10deg));
-  will-change: transform;
-}
-.cb-scroll-bg-grade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(15, 61, 44, calc(0.22 + var(--cb-scroll) * 0.28)),
-      rgba(15, 61, 44, calc(0.46 + var(--cb-scroll) * 0.26))
-    ),
-    linear-gradient(90deg, rgba(31, 122, 77, 0.22), transparent 58%);
-}
-
-.cb-root.cb-has-scroll-bg {
-  background: transparent;
-  position: relative;
-}
-.cb-root.cb-has-scroll-bg > :not(.cb-scroll-bg) {
-  position: relative;
-  z-index: 1;
-}
-.cb-root.cb-has-scroll-bg .cb-section:not(.cb-section-deep) {
-  background: rgba(243, 251, 244, calc(0.78 - var(--cb-scroll) * 0.12));
-}
-
 .cb-root {
   --cb-bg: #f3fbf4;
   --cb-bg-elevated: #e7f6ec;
@@ -465,10 +417,5 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .cb-scroll-bg video,
-  .cb-scroll-bg img {
-    transform: none;
-    filter: none;
   }
 }
