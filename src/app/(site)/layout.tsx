@@ -4,13 +4,15 @@ import { getBusinessSettings } from '@/lib/admin/settings';
 import ClearBloomNav from '@/components/clearbloom/Nav';
 import ClearBloomFooter from '@/components/clearbloom/Footer';
 import ClearBloomPageTransition from '@/components/clearbloom/PageTransition';
+import ScrollBackground from '@/components/clearbloom/ScrollBackground';
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [session, settings] = await Promise.all([getCustomerSession(), getBusinessSettings()]);
 
   return (
     <CartProvider ordersPaused={settings.ordersPaused} store="clearbloom">
-      <div className="cb-root">
+      <div className="cb-root cb-has-scroll-bg">
+        <ScrollBackground />
         <a href="#cb-main" className="cb-skip">
           Skip to main content
         </a>

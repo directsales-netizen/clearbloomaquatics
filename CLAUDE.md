@@ -55,7 +55,7 @@ Scoped under `.cb-root` and `.cb-admin-shell`.
 
 Fonts: Poppins for body text, Playfair Display for display headings.
 
-The landing page is a five-section scroll story: Surface, Shallow, Ecosystem, Deep Water, Discovery. The Surface hero uses the AI underwater loop only as a muted, autoplaying, looping mood background. A poster still is used for reduced motion and blocked autoplay. The loop is not product footage. Motion is transform/opacity only and fully disabled under `prefers-reduced-motion`.
+The landing page is a five-section scroll story: Surface, Shallow, Ecosystem, Deep Water, Discovery. The storefront uses the AI underwater loop as a fixed muted background. Scroll shifts, scales, and deepens that background. A poster still is used for reduced motion and blocked autoplay. The loop is not product footage. Motion is transform/opacity only and fully disabled under `prefers-reduced-motion`.
 
 ## Delivery ZIP config
 
