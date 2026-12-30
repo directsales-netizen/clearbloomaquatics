@@ -6,9 +6,16 @@ import { useCart } from '@/lib/cart/CartContext';
 import ClearBloomPrice from '@/components/clearbloom/Price';
 import { LIVE_FISH_SHIPPING_NOTE, type FulfillmentType, type ShippingOptionId } from '@/lib/clearbloom/fulfillment';
 import { isLocalDeliveryZip } from '@/lib/clearbloom/deliveryZips';
+import { formatUsd } from '@/lib/clearbloom/deliveryFee';
 import { readFulfillmentChoice, writeFulfillmentChoice } from '@/lib/clearbloom/fulfillmentStorage';
 
-export default function ClearBloomCartClient({ allowedZips }: { allowedZips: string[] }) {
+export default function ClearBloomCartClient({
+  allowedZips,
+  localDeliveryFee,
+}: {
+  allowedZips: string[];
+  localDeliveryFee: number;
+}) {
   const { items, removeItem, setQuantity } = useCart();
   const [fulfillmentType, setFulfillmentType] = useState<FulfillmentType>('shipping');
   const [shippingOption, setShippingOption] = useState<ShippingOptionId>('standard');
@@ -100,7 +107,7 @@ export default function ClearBloomCartClient({ allowedZips }: { allowedZips: str
             <span>
               <strong>Local delivery</strong>
               <br />
-              South Florida: Miami-Dade, Broward, and Palm Beach.
+              South Florida: Miami-Dade, Broward, and Palm Beach. Base fee {formatUsd(localDeliveryFee)}.
             </span>
           </label>
           <label>
@@ -154,7 +161,17 @@ export default function ClearBloomCartClient({ allowedZips }: { allowedZips: str
           </div>
         )}
 
-        <p className="cb-muted" style={{ marginTop: '1rem' }}>
+        {fulfillmentType === 'local_delivery' && (
+          <p style={{ marginTop: '1rem' }}>
+            Local delivery base fee: <strong>{formatUsd(localDeliveryFee)}</strong>
+          </p>
+        )}
+        <p className="cb-muted" style={{ marginTop: '0.6rem' }}>
+          {fulfillmentType === 'local_delivery'
+            ? 'This is the starting courier rate for short local trips. Longer trips may cost more and are confirmed before the order is fulfilled.'
+            : 'Shipping cost is confirmed separately before the order is fulfilled.'}
+        </p>
+        <p className="cb-muted" style={{ marginTop: '0.6rem' }}>
           SAMPLE listings cannot be purchased until real prices are added. You can still review fulfillment here.
         </p>
 

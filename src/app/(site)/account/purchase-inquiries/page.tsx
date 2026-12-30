@@ -38,6 +38,10 @@ export default async function AccountPurchaseInquiriesPage() {
               </li>
             ))}
           </ul>
+          {typeof inquiry.deliveryFee === 'number' && inquiry.deliveryFee > 0 && (
+            <p className="text-body-sm font-body text-neutral-light-gray">Local delivery base fee: ${inquiry.deliveryFee.toFixed(2)}</p>
+          )}
+          <p className="text-body-sm font-body text-neutral-white">Total: ${inquiry.subtotal.toFixed(2)}</p>
 
           {inquiry.status === 'pending' && (
             <p className="mt-1 text-caption font-body text-neutral-silver">Our team is reviewing your request. We&apos;ll email you once it&apos;s approved.</p>

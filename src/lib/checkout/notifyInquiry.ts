@@ -17,7 +17,8 @@ function buildEmailHtml(inquiry: PurchaseInquiry): string {
 <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
 <tbody>${rows}</tbody>
 </table>
-<p><strong>Subtotal: $${inquiry.subtotal.toFixed(2)}</strong></p>
+${inquiry.deliveryFee ? `<p>Local delivery base fee: $${inquiry.deliveryFee.toFixed(2)}</p>` : ''}
+<p><strong>Total: $${inquiry.subtotal.toFixed(2)}</strong></p>
 <p>Reference: ${inquiry.id}</p>`;
 }
 

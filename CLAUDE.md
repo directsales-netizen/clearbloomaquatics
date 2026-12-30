@@ -68,6 +68,8 @@ Local delivery is limited to South Florida ZIPs in Miami-Dade, Broward, and Palm
 
 Live fish that ship must use `shippingOption: 'live-overnight'`. Local delivery does not require that option.
 
+Local delivery uses a $10.00 base fee, matching the published Uber Direct starting charge for 0–5 routed miles. Override with `CLEARBLOOM_LOCAL_DELIVERY_FEE`. Longer courier trips may cost more and are confirmed before fulfillment. Shipping cost is still quoted separately.
+
 ## Admin routes
 
 All of these sit behind the admin session gate in `src/proxy.ts`.
@@ -104,6 +106,7 @@ Do not commit values.
 - `KV_REST_API_URL`
 - `KV_REST_API_TOKEN`
 - `CLEARBLOOM_LOCAL_DELIVERY_ZIPS`
+- `CLEARBLOOM_LOCAL_DELIVERY_FEE`
 
 Optional admin SMS PIN names, unused until configured: `ADMIN_PHONE_NUMBER`, `VONAGE_API_KEY`, `VONAGE_API_SECRET`, `VONAGE_BRAND_NAME`.
 

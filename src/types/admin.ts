@@ -315,6 +315,7 @@ export interface PurchaseInquiry {
   items: PurchaseInquiryItem[];
   shippingAddress: PurchaseInquiryShippingAddress;
   subtotal: number;
+  deliveryFee?: number;
   createdAt: string;
   updatedAt: string;
   reviewedBy?: string;

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getLocalDeliveryZips } from '@/lib/clearbloom/deliveryZips';
+import { getLocalDeliveryFee } from '@/lib/clearbloom/deliveryFee';
 import ClearBloomCartClient from './CartClient';
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function ClearBloomCartPage() {
     <section className="cb-section">
       <div className="cb-container">
         <h1>Your ClearBloom cart</h1>
-        <ClearBloomCartClient allowedZips={getLocalDeliveryZips()} />
+        <ClearBloomCartClient allowedZips={getLocalDeliveryZips()} localDeliveryFee={getLocalDeliveryFee()} />
       </div>
     </section>
   );

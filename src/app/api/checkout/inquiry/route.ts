@@ -9,6 +9,7 @@ import { createRateLimiter } from '@/lib/security/rateLimit';
 import { getRequestIp } from '@/lib/admin/visitorIntel';
 import { resolveStore } from '@/types/store';
 import { validateFulfillment } from '@/lib/clearbloom/fulfillment';
+import { deliveryFeeForFulfillment, payableTotal } from '@/lib/clearbloom/deliveryFee';
 
 export const runtime = 'nodejs';
 
@@ -103,12 +104,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: fulfillment.error }, { status: 400 });
   }
 
+  const deliveryFee = deliveryFeeForFulfillment(fulfillment.fulfillmentType);
   const inquiry = await createPurchaseInquiry({
     email,
     name,
     items: validation.items,
     shippingAddress: body.shippingAddress,
-    subtotal: validation.subtotal,
+    subtotal: payableTotal(validation.subtotal, deliveryFee),
+    deliveryFee,
   });
 
   // Fire-and-forget — never block the customer's confirmation on SMS/email delivery.
