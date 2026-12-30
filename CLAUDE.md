@@ -55,7 +55,7 @@ Scoped under `.cb-root` and `.cb-admin-shell`.
 
 Fonts: Poppins for body text, Playfair Display for display headings.
 
-The landing page is a five-section scroll story: Surface, Shallow, Ecosystem, Deep Water, Discovery. The storefront uses the AI underwater loop as a fixed muted background. Scroll shifts, scales, and deepens that background. A poster still is used for reduced motion and blocked autoplay. The loop is not product footage. Motion is transform/opacity only and fully disabled under `prefers-reduced-motion`.
+The landing page is a five-section scroll story: Surface, Shallow, Ecosystem, Deep Water, Discovery. The underwater loop plays only as the muted hero background, matching the old ClearBloom storefront. A poster still is used for reduced motion and blocked autoplay. The loop is not product footage. Store, cart, and checkout keep the original light green ClearBloom pages. Motion is transform/opacity only and fully disabled under `prefers-reduced-motion`.
 
 ## Delivery ZIP config
 

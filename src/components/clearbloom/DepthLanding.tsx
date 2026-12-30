@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import HeroVideo from '@/components/clearbloom/HeroVideo';
 
 const SECTIONS = [
   { id: 'surface', label: '01 Surface' },
@@ -63,6 +64,7 @@ export default function DepthLanding() {
       </nav>
 
       <section id="surface" className="cb-hero" aria-labelledby="surface-title">
+        <HeroVideo />
         <div className="cb-hero-grade" />
         <div className="cb-caustic" aria-hidden="true" />
         <div className="cb-shaft" style={{ left: '12%' }} aria-hidden="true" />
