@@ -73,7 +73,7 @@ export default function ClearBloomCheckoutClient({
       return;
     }
     if (fulfillmentType === 'local_delivery' && !isLocalDeliveryZip(zip, allowedZips)) {
-      setError('Local delivery is only available for configured Hialeah and Miami-area ZIP codes.');
+      setError('Local delivery is only available for South Florida ZIP codes in Miami-Dade, Broward, and Palm Beach.');
       return;
     }
 

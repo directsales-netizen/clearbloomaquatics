@@ -17,9 +17,12 @@ test('delivery ZIP: normalizes 5-digit and ZIP+4 values', () => {
   assert.equal(normalizeZip('abcde'), null);
 });
 
-test('delivery ZIP: default list includes Hialeah and Miami', () => {
+test('delivery ZIP: default list includes South Florida counties', () => {
   assert.equal(isLocalDeliveryZip('33010', DEFAULT_LOCAL_DELIVERY_ZIPS), true);
   assert.equal(isLocalDeliveryZip('33130', DEFAULT_LOCAL_DELIVERY_ZIPS), true);
+  assert.equal(isLocalDeliveryZip('33301', DEFAULT_LOCAL_DELIVERY_ZIPS), true);
+  assert.equal(isLocalDeliveryZip('33401', DEFAULT_LOCAL_DELIVERY_ZIPS), true);
+  assert.equal(isLocalDeliveryZip('33001', DEFAULT_LOCAL_DELIVERY_ZIPS), false);
   assert.equal(isLocalDeliveryZip('32801', DEFAULT_LOCAL_DELIVERY_ZIPS), false);
   assert.equal(isLocalDeliveryZip('78701', DEFAULT_LOCAL_DELIVERY_ZIPS), false);
 });

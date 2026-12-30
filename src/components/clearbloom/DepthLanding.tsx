@@ -142,7 +142,7 @@ export default function DepthLanding() {
             <p className="cb-kicker">04 Deep Water</p>
             <h2 id="deep-title">Discover the depths beyond imagination.</h2>
             <p className="cb-lead">
-              Local delivery covers a configurable list of Hialeah and Miami-area ZIP codes. Shipping is available beyond that area. Live fish shipments use overnight handling notes.
+              Local delivery covers South Florida ZIP codes in Miami-Dade, Broward, and Palm Beach. Shipping is available beyond that area. Live fish shipments use overnight handling notes.
             </p>
             <p className="cb-lead">
               This tank photo is the owner&apos;s real guppies. The guppy listing uses the same photo and stays SAMPLE until a real price is added.

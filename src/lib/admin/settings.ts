@@ -10,7 +10,7 @@ const DEFAULT_SETTINGS: BusinessSettings = {
   supportEmail: 'directsales@premiumtechnoir.org',
   supportPhone: '',
   businessHours: 'Hours to be confirmed by the owner',
-  address: 'Hialeah / Miami, FL',
+  address: 'South Florida',
   currency: 'USD',
   taxRatePercent: 8.25,
   maintenanceMode: false,

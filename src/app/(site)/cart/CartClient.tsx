@@ -38,7 +38,7 @@ export default function ClearBloomCartClient({ allowedZips }: { allowedZips: str
 
   function persistAndContinue() {
     if (fulfillmentType === 'local_delivery' && !isLocalDeliveryZip(zip, allowedZips)) {
-      setZipError('Local delivery is only available for configured Hialeah and Miami-area ZIP codes.');
+      setZipError('Local delivery is only available for South Florida ZIP codes in Miami-Dade, Broward, and Palm Beach.');
       return;
     }
     setZipError(null);
@@ -100,7 +100,7 @@ export default function ClearBloomCartClient({ allowedZips }: { allowedZips: str
             <span>
               <strong>Local delivery</strong>
               <br />
-              Hialeah and Miami-area ZIP codes only.
+              South Florida: Miami-Dade, Broward, and Palm Beach.
             </span>
           </label>
           <label>

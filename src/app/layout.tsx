@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s — ClearBloom Aquatics',
   },
   description:
-    'ClearBloom Aquatics. Water and pond plants, live fish, and aquarium decorations, with local delivery in Hialeah and Miami plus shipping.',
+    'ClearBloom Aquatics. Water and pond plants, live fish, and aquarium decorations, with local delivery in South Florida plus shipping.',
   openGraph: { siteName: 'ClearBloom Aquatics', type: 'website', locale: 'en_US' },
 };
 

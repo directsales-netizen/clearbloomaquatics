@@ -59,7 +59,7 @@ The landing page is a five-section scroll story: Surface, Shallow, Ecosystem, De
 
 ## Delivery ZIP config
 
-Local delivery is limited to Hialeah and Miami-area ZIPs.
+Local delivery is limited to South Florida ZIPs in Miami-Dade, Broward, and Palm Beach.
 
 - Built-in default list: `src/lib/clearbloom/deliveryZips.ts`
 - Override with env var `CLEARBLOOM_LOCAL_DELIVERY_ZIPS` as a comma-separated list of 5-digit ZIPs

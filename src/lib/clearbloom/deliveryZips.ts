@@ -1,69 +1,41 @@
 /**
  * Local delivery ZIP allow-list for ClearBloom Aquatics.
  *
- * Override the built-in Hialeah / Miami list with CLEARBLOOM_LOCAL_DELIVERY_ZIPS
- * (comma-separated 5-digit ZIPs). Names only — no secrets.
+ * The built-in list covers South Florida: Miami-Dade, Broward, and Palm Beach.
+ * Override it with CLEARBLOOM_LOCAL_DELIVERY_ZIPS (comma-separated 5-digit ZIPs).
+ * Names only — no secrets.
  */
 
-export const DEFAULT_LOCAL_DELIVERY_ZIPS: readonly string[] = [
-  // Hialeah
-  '33010',
-  '33012',
-  '33013',
-  '33014',
-  '33015',
-  '33016',
-  '33018',
-  // Miami and nearby Miami-Dade ZIPs commonly used for local drop-off
-  '33125',
-  '33126',
-  '33127',
-  '33128',
-  '33129',
-  '33130',
-  '33131',
-  '33132',
-  '33133',
-  '33134',
-  '33135',
-  '33136',
-  '33137',
-  '33138',
-  '33139',
-  '33142',
-  '33143',
-  '33144',
-  '33145',
-  '33146',
-  '33147',
-  '33150',
-  '33155',
-  '33165',
-  '33166',
-  '33167',
-  '33168',
-  '33169',
-  '33172',
-  '33173',
-  '33174',
-  '33175',
-  '33176',
-  '33177',
-  '33178',
-  '33179',
-  '33180',
-  '33181',
-  '33182',
-  '33183',
-  '33184',
-  '33185',
-  '33186',
-  '33187',
-  '33189',
-  '33190',
-  '33193',
-  '33196',
-];
+function zipRange(start: number, end: number): string[] {
+  const zips: string[] = [];
+  for (let value = start; value <= end; value += 1) {
+    zips.push(String(value).padStart(5, '0'));
+  }
+  return zips;
+}
+
+function uniqueZips(groups: string[][]): string[] {
+  return [...new Set(groups.flat())].sort();
+}
+
+/** Miami-Dade, Broward, and Palm Beach ZIP codes used for local delivery. */
+export const DEFAULT_LOCAL_DELIVERY_ZIPS: readonly string[] = uniqueZips([
+  // Miami-Dade
+  zipRange(33010, 33018),
+  zipRange(33030, 33035),
+  ['33039'],
+  zipRange(33054, 33056),
+  zipRange(33101, 33199),
+  zipRange(33231, 33299),
+  // Broward
+  ['33004', '33008', '33009'],
+  zipRange(33019, 33029),
+  zipRange(33060, 33069),
+  ['33071', '33073', '33076'],
+  zipRange(33301, 33399),
+  // Palm Beach
+  zipRange(33401, 33499),
+]);
 
 const ZIP_PATTERN = /^\d{5}$/;
 
@@ -112,7 +84,7 @@ export function validateLocalDeliveryZip(
   if (!allowed.includes(normalized)) {
     return {
       ok: false,
-      error: 'Local delivery is only available for configured Hialeah and Miami-area ZIP codes. Choose shipping or use a listed ZIP.',
+      error: 'Local delivery is only available for South Florida ZIP codes in Miami-Dade, Broward, and Palm Beach. Choose shipping or use a listed ZIP.',
     };
   }
   return { ok: true, zip: normalized };
